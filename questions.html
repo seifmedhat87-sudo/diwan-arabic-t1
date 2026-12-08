@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأسئلة · الديوان</title>
+<meta name="description" content="بنك أسئلة مبني على أسئلة الكتاب، مقسّم بالوحدة والنوع والمستوى.">
+<meta name="theme-color" content="#FAF5EA">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="الأسئلة · الديوان">
+<meta property="og:description" content="بنك أسئلة مبني على أسئلة الكتاب، مقسّم بالوحدة والنوع والمستوى.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%236C1F2B'/%3E%3Cpath d='M16 7 L25 16 L16 25 L7 16 Z' fill='none' stroke='%23D9C08A' stroke-width='1.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<script>
+  (function(){try{var t=localStorage.getItem('diwan-theme');
+  if(!t)t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">الديوان</span>
+      <span class="brand-sub">اللغة العربية<br>الصف الأول الثانوي</span>
+    </a>
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a>
+      <a href="unit-1.html">الكتاب</a>
+      <a href="questions.html" aria-current="page">الأسئلة</a>
+      <a href="glossary.html">المعجم</a>
+      <a href="project.html">مشروعي</a>
+      <a href="progress.html">تقدمي</a>
+    </nav>
+    <div class="head-tools">
+      <button class="theme-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="تبديل السمة">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 12H2M22 12h-2.2M5.6 5.6 4.1 4.1M19.9 19.9l-1.5-1.5M18.4 5.6l1.5-1.5M4.1 19.9l1.5-1.5"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main" data-page="bank">
+  <section class="bank-head">
+    <div class="wrap">
+      <div class="eyebrow">بنك الأسئلة</div>
+      <h1 class="bank-title">الأسئلة</h1>
+      <p class="ph-desc">البنك يُبنى من أسئلة الكتاب نفسه. كل سؤال مربوط بدرس، بنوعه ومستواه، ويتصحّح آليًا: مطابقة حقول، أو مطابقة نص، أو اختيار.</p>
+      <div class="ph-meta"><span><span id="bankCount">٠</span> سؤالًا في البنك</span><span>العدد يقرأ من الملف لا من الصفحة</span></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="filters" id="filters"></div>
+    <div class="bank-list">
+      <div class="empty reveal">
+        <div class="empty-d"></div>
+        <h3>البنك فاضي لحد ما الأسئلة تتدخل</h3>
+        <p>مفيش سؤال مكتوب من برة الكتاب. لما تدخل الأسئلة في <code>content/bank.json</code> هيظهر هنا العدد والتقسيم على الوحدات والمستويات، والعدّاد فوق هيتحدّث لوحده.</p>
+        <button class="btn btn--ghost" type="button" id="preview">معاينة الهيكل</button>
+      </div>
+
+      <div id="skeleton" hidden style="margin-top:var(--s6)">
+        <div class="bank-row"><span class="bank-n">١</span>
+          <span class="bank-stem">— نص السؤال كما سيظهر —</span>
+          <span class="bank-meta"><span class="chip chip--muted">الوحدة —</span><span class="chip chip--muted">النوع —</span><span class="chip chip--muted">المستوى —</span></span>
+        </div>
+        <div class="bank-row"><span class="bank-n">٢</span>
+          <span class="bank-stem">— نص السؤال كما سيظهر —</span>
+          <span class="bank-meta"><span class="chip chip--muted">الوحدة —</span><span class="chip chip--muted">النوع —</span><span class="chip chip--muted">المستوى —</span></span>
+        </div>
+        <div class="bank-row"><span class="bank-n">٣</span>
+          <span class="bank-stem">— نص السؤال كما سيظهر —</span>
+          <span class="bank-meta"><span class="chip chip--muted">الوحدة —</span><span class="chip chip--muted">النوع —</span><span class="chip chip--muted">المستوى —</span></span>
+        </div>
+        <p class="list-note">دي معاينة للهيكل فقط، مش أسئلة. أنواع التصحيح: مطابقة حقول الإعراب، مطابقة نص للتظليل، اختيار من متعدد، اختيار تشكيل.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span class="wm">الديوان</span>
+    <span>اللغة العربية · الصف الأول الثانوي · الترم الأول · ٨٥ صفحة كتاب و٥٧ صفحة أنشطة</span>
+    <span class="foot-links"><a href="unit-1.html">الكتاب</a><a href="questions.html">الأسئلة</a><a href="glossary.html">المعجم</a><a href="progress.html">تقدمي</a></span>
+  </div>
+</footer>
+<script src="assets/js/units.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تقدمي · الديوان</title>
+<meta name="description" content="سجل قراءة الطالب: الوقت، الدروس المكتملة، ودقة الإجابات.">
+<meta name="theme-color" content="#FAF5EA">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="تقدمي · الديوان">
+<meta property="og:description" content="سجل قراءة الطالب: الوقت، الدروس المكتملة، ودقة الإجابات.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%236C1F2B'/%3E%3Cpath d='M16 7 L25 16 L16 25 L7 16 Z' fill='none' stroke='%23D9C08A' stroke-width='1.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<script>
+  (function(){try{var t=localStorage.getItem('diwan-theme');
+  if(!t)t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">الديوان</span>
+      <span class="brand-sub">اللغة العربية<br>الصف الأول الثانوي</span>
+    </a>
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a>
+      <a href="unit-1.html">الكتاب</a>
+      <a href="questions.html">الأسئلة</a>
+      <a href="glossary.html">المعجم</a>
+      <a href="project.html">مشروعي</a>
+      <a href="progress.html" aria-current="page">تقدمي</a>
+    </nav>
+    <div class="head-tools">
+      <button class="theme-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="تبديل السمة">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 12H2M22 12h-2.2M5.6 5.6 4.1 4.1M19.9 19.9l-1.5-1.5M18.4 5.6l1.5-1.5M4.1 19.9l1.5-1.5"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main" data-page="progress">
+  <section class="prog-head">
+    <div class="wrap">
+      <div class="eyebrow">سجل القراءة</div>
+      <h1 class="prog-title">تقدمي</h1>
+      <p class="ph-desc">سجل هادي للي فات: وقت القراءة، الدروس المكتملة، ودقة الإجابات. بيتحدّث مع كل درس تخلصه.</p>
+      <button class="demo-switch" type="button" id="demoSwitch" aria-pressed="false">
+        <span class="switch" aria-hidden="true"></span>
+        عرض بيانات تجريبية
+      </button>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="stats">
+        <div class="stat"><b id="stMinutes">٠</b><span>دقيقة قراءة</span></div>
+        <div class="stat"><b id="stLessons">٠</b><span>دروس مكتملة</span></div>
+        <div class="stat"><b id="stQuestions">٠</b><span>سؤالًا أُجيب</span></div>
+        <div class="stat"><b id="stAccuracy">٠</b><span>دقة الإجابات</span></div>
+        <div class="stat"><b id="stStreak">٠</b><span>أيام متتابعة</span></div>
+    </div>
+
+    <div class="prog-body">
+      <section class="prog-sec">
+        <h3>الوحدات</h3>
+          <div class="bar-row"><div><div class="bar-label">قيم عربية<small>٣ دروس</small></div><div class="bar" id="bar1"><i style="width:0%"></i></div></div><div class="bar-val" id="val1">٠٪</div></div>
+          <div class="bar-row"><div><div class="bar-label">التسامح والسلام<small>٣ دروس</small></div><div class="bar" id="bar2"><i style="width:0%"></i></div></div><div class="bar-val" id="val2">٠٪</div></div>
+          <div class="bar-row"><div><div class="bar-label">العلم والأخلاق<small>٣ دروس</small></div><div class="bar" id="bar3"><i style="width:0%"></i></div></div><div class="bar-val" id="val3">٠٪</div></div>
+        <p class="prog-note" id="demoNote" style="visibility:hidden">الأرقام المعروضة تجريبية للتصميم فقط، وليست تقدمًا حقيقيًا.</p>
+      </section>
+
+      <section class="prog-sec">
+        <h3>آخر الدروس</h3>
+        <div class="lesson-status" id="lsList"></div>
+        <p class="prog-note">التقدم بيتسجل محليًا على الجهاز. ربط الحساب والمزامنة بين الأجهزة خطوة تالية.</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span class="wm">الديوان</span>
+    <span>اللغة العربية · الصف الأول الثانوي · الترم الأول · ٨٥ صفحة كتاب و٥٧ صفحة أنشطة</span>
+    <span class="foot-links"><a href="unit-1.html">الكتاب</a><a href="questions.html">الأسئلة</a><a href="glossary.html">المعجم</a><a href="progress.html">تقدمي</a></span>
+  </div>
+</footer>
+<script src="assets/js/units.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
